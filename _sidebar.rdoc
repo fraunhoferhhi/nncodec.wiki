@@ -9,3 +9,5 @@
 {Changelog}[link:changelog]
 
 {License}[link:license]
+
+{References}[link:references]
