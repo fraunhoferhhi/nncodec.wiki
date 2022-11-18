@@ -1,0 +1,11 @@
+{Home}[link:home]
+
+{Installation Guide}[link:installation-guide]
+
+{Usage}[link:usage]
+
+{Compression Performance}[link:compression-performance]
+
+{Changelog}[link:changelog]
+
+{License}[link:license]
