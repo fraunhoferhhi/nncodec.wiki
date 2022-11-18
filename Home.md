@@ -1,4 +1,4 @@
-| **[Installation-Guide](/Installation-Guide)** | **[Usage](/usage)** | **[Compression-Performance](/Compression-Performance)** |
+| **[Installation-Guide](Installation-Guide)** | **[Usage](usage)** | **[Compression-Performance](Compression-Performance)** |
 |:------------------:|:-----:|:-----------------------:|
 |Installation of NNCodec| Using NNCodec | Compression performance |
 
