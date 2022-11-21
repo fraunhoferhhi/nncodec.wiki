@@ -1,2 +1,7 @@
+# Version 0.1.1
+- Fixed LSA/FT (crashed under certain conditions)
+- Fixed model_executer creation for TensorFlow models on ImageNet
+- Removed unsused code and improved naming of variables
+
 # Version 0.1.0
 - Initial release
