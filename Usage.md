@@ -151,7 +151,7 @@ Details on the parameters are given in the following table. For a better underst
 | `model_name` | `compress_model` | **Optional, Type: string, Default: None**. Name of the model to be processed. Only required for TensorFlow models if an model_executer shall be created internally. For using data-based methods on ImageNet TensorFlow models need some preprocessing. Right now the following model names are supported:<br><br> [ `'DenseNet121'`, `'DenseNet121'`, `'DenseNet201'`, `'EfficientNetB0'`, `'EfficientNetB1'`, `'EfficientNetB2'`, `'EfficientNetB3'`, `'EfficientNetB4'`, `'EfficientNetB5'`, `'EfficientNetB6'`, `'EfficientNetB7'`, `'InceptionResNetV2'`, `'InceptionV3'`, `'MobileNet'`, `'MobileNetV2'`, `'NASNetLarge'`, `'NASNetMobile'`, `'ResNet50'`, `'ResNet101'`, `'ResNet152'`, `'ResNet50V2'`, `'ResNet101V2'`, `'ResNet152V2'`, `'VGG16'`, `'VGG19'`, `'Xception'`]|
 | `model_executer` | `compress_model`<br>`compress` | **Optional, Type: ModelExecuter, Default: None**. A model_executer that can run the model, e.g. inference or training on a dataset. Must be an instance of ModelExecuter. If `dataset_path` and `model_struct` are provided, an instance of ModelExecuter for ImageNet-based models will be created within `compress_model`. However, the NNCodec software allows to also use user-customised `model_executer`s (e.g. for different datasets) as long as they are inherited from the ModelExecuter-Class and implement its interface. For details refer to **[Class Definitions](#class-definitions)** and **[Advanced Features](#advanced-features)** |
 | `model_struct` | `compress_model` | **Optional, Type: [torch,nn.Module, tensorflow.Module], Default: None**. The model file that contains the computational graph, which is required to run the model. For PyTorch this shall be an instance of `torch.nn.Module`. For TensorFlow this shall be an instance of `tensorflow.Module`. This `model_struct` requires to fit the stucture of the model parameters stored at `model_path` or in `parameter_dict`, repectively. Or in other words, `model_struct` must be able to load the parameters as specified in the file at `model_path` or in `parameter_dict`. For further details on the usage, check out the **[Examples](#examples)**-Section. |
-| `dataset_path` | `compress_model` | **Optional, Type: String, Default: None**. Specifies the path to the ImageNet-dataset for training and evaluation. In order to perform full training of the model the folder shall contain a subfolder "train", which contains the training set. For validation of the model there shall be a subfolder "val", which contains the test or validation set. A third set, which shall be in the folder "tuning" is a fine-tuning set which is required for data-driven comrpession methods like inference-based quantization (IOQ). Usually the fine-tuning set is a subset of the training set. |
+| `dataset_path` | `compress_model` | **Optional, Type: String, Default: None**. Specifies the path to the ImageNet-dataset for training and evaluation. In order to perform full training or fine tuning of the model the folder shall contain a subfolder "train", which contains the training set. If fine tuning is applied it uses a random subset if the training set. For testing the model by inference there shall be subfolder "test" which contains the test set. A third set shall be in the subfolder "val", which contains a validation set. Usually the validation set is different from the test set. The validation set is, e.g., used for validating the performance of the model during fine tuning or inference-optimized quantization by inference on a (reduced) dataset. |
 | `learning_rate` | `compress_model` | **Optional, Type: float32, Default: 1e-5**. Learning rate that is applied for fine tuning and local scaling adaptation (LSA) on ImageNet. |
 | `batch_size` | `compress_model` | **Optional, Type: int32, Default: 64**. Batch size that is applied for fine tuning and local scaling adaptation (LSA) on ImageNet.  |
 | `epochs` | `compress_model` | **Optional, Type: int32, Default: 64**. Number of epochs that the model is trained during fine tuning and local scaling adaptation (LSA) on ImageNet.  |
@@ -225,7 +225,7 @@ Required input to both functions is only a path specifying the location of the b
 | `model_struct` | `decompress_model` | **Optional, Type: [torch.nn.Module, tensorflow.Module], Default: None**. The model file that contains the computational graph, which is required to run the model. For PyTorch this must be an instance of `torch.nn.Module`. For TensorFlow this must be an instance of `tensorflow.Module`. This `model_struct` requires to fit the stucture of the model parameters stored at `model_path` or in `parameter_dict`, repectively. Or in other words, `model_struct` must be able to load the parameters as specified in the file at `model_path` or in `parameter_dict`.<br><br>**Information:** If model_struct is provided, a copy of model_struct equipped with the decompressed parameters can be returned by decompress_model for further use. Currently, this feature is only available for PyTorch and TensorFlow.<br><br>For further details on the usage, check out the **[Examples](#examples)**-Section. |
 | `model_executer` | `deompress_model` | **Optional, Type: ModelExecuter, Default: None**. A model_executer that can run the model, e.g. inference or training on a dataset. Must be an instance of ModelExecuter. If `dataset_path` and `model_struct` are provided, an instance of ModelExecuter for ImageNet-based models will be created within `decompress_model`. However, the NNCodec software allows to also use user-customised `model_executer`s (e.g. for different datasets) as long as they are inherited from the ModelExecuter-Class and implement its interface. For details refer to **[Class Definitions](#class-definitions)** and **[Advanced Features](#advanced-features)** |
 | `model_name` | `decompress_model` | **Optional, Type: string, Default: None**. Name of the model to be processed. Only required for TensorFlow models if an model_executer shall be created internally. For using data-based methods on ImageNet TensorFlow models need some preprocessing. Right now the following model names are supported:<br><br> [ `'DenseNet121'`, `'DenseNet121'`, `'DenseNet201'`, `'EfficientNetB0'`, `'EfficientNetB1'`, `'EfficientNetB2'`, `'EfficientNetB3'`, `'EfficientNetB4'`, `'EfficientNetB5'`, `'EfficientNetB6'`, `'EfficientNetB7'`, `'InceptionResNetV2'`, `'InceptionV3'`, `'MobileNet'`, `'MobileNetV2'`, `'NASNetLarge'`, `'NASNetMobile'`, `'ResNet50'`, `'ResNet101'`, `'ResNet152'`, `'ResNet50V2'`, `'ResNet101V2'`, `'ResNet152V2'`, `'VGG16'`, `'VGG19'`, `'Xception'`]|
-| `dataset_path` | `decompress_model` | **Optional, Type: string, Default: None**. Specifies the path to the ImageNet-dataset for training and evaluation. In order to perform full training of the model the folder shall contain a subfolder "train", which contains the training set. For validation of the model there shall be a subfolder "val", which contains the test or validation set. A third set, which shall be in the folder "tuning" is a fine-tuning set which is required for data-driven comrpession methods like inference-based quantization (IOQ). Usually the fine-tuning set is a subset of the training set. |
+| `dataset_path` | `decompress_model` | **Optional, Type: string, Default: None**. Specifies the path to the ImageNet-dataset for training and evaluation. In order to perform full training or fine tuning of the model the folder shall contain a subfolder "train", which contains the training set. If fine tuning is applied it uses a random subset if the training set. For testing the model by inference there shall be subfolder "test" which contains the test set. A third set shall be in the subfolder "val", which contains a validation set. Usually the validation set is different from the test set. The validation set is, e.g., used for validating the performance of the model during fine tuning or inference-optimized quantization by inference on a (reduced) dataset. |
 | `batch_size` | `decompress_model` | **Optional, Type: int32, Default: 64**. Batch size that is applied during inference on the testset for 'test_model'. |
 | `num_workers` | `decompress_model` | **Optional, Type: int32, Default: 8**. Number of (parallel) workers that are used for the dataloaders for inference in order to speed up the process. |
 | `reconstruct_bnf` | `decompress_model`<br>`decompress` | **Optional, Type: boolean, Default: True**. Reconstruct (unfold) batch-norm parameters if possible. Requires block_id_and_param_type to be present. |
@@ -360,9 +360,9 @@ Adiitional values in the returned tuple are optional.
 |:----------|-------------|
 | `parameters` | **Required, Type: Dict, Default: -**. Specifies a python dict which represents the parameter state dictionary (including the lsa parameters, if lsa is enabled). The keys are strings which denote the names of the parameter tensors and the values representing the tensors as numpy arrays (ndarrays). The numpy arrays must be of type numpy.float32 or numpy.int32 |
 | `param_types` | **Required, Type: Dict, Default: -**. A python dict which specifies the parameter types for each tensor in the parameter dict. The keys are strings which denote the name of the tensor and shall match exactly the names in the parameter dictionary. The values are strings which specifiy the parameter type and can be any of the following:<br><br>`'weight'` - weigths <br>`'weight.ls'` - local scaling parameters<br>`'bias'`- biases (non-weights)<br>`'bn.beta'` - batch-norm parameter (non-weights)<br>`'bn.gamma'` - batch-norm parameter (non-weights)<br>`'bn.mean'` - batch-norm parameter (non-weights)<br>`'bn.var'` - batch-norm parameter (non-weights)<br>`'unspecified'` - others or not specified (treated as non-weights)<br><br>|
-| `lsa_flag` | **Required, Type: Boolean, Default: -**. Activate tuning of local scaling parameters, if present.|
-| `ft_flag` | **Required, Type: Boolean, Default: -**. Activate fine tuning of non-weight parameters, if present.|
-| `verbose` | **Optional, Type: Boolean, Default: False**. Activate verbosive output. Shows a progress bar when activated and additional information about the training process.|
+| `lsa_flag` | **Required, Type: Boolean, Default: -**. Enable tuning of local scaling parameters, if present.|
+| `ft_flag` | **Required, Type: Boolean, Default: -**. Enable fine tuning of non-weight parameters, if present.|
+| `verbose` | **Optional, Type: Boolean, Default: False**. Enable verbosive output. Shows a progress bar when activated and additional information about the training process.|
 
 ```python
     @abstractmethod
@@ -604,8 +604,84 @@ nnc.decompress_model('./example/bitstream_resnet50_keras_test_qp-38.nnc', model_
 
 ### Local scaling adaptation (LSA)
 
+Currently, local scaling adaptation is only implemented for PyTorch models on ImageNet. Hence, the following results refer to PyTorch.
 
+```python
+import nnc
+import torchvision
+
+dataset_path = "/path/to/ImageNet"
+
+model = torchvision.models.resnet50(pretrained=True)
+
+nnc.compress_model( model, bitstream_path='./example/bitstream_resnet50_lsa_qp-38.nnc', qp=-38, lsa=True, model_struct=model, dataset_path=dataset_path)
+nnc.decompress_model('./example/bitstream_resnet50_lsa_qp-38.nnc', model_path='./example/reconstructed_resnet50_lsa_qp-38.pt')
+```
+
+
+```python
+import nnc
+import torchvision
+
+dataset_path = "/path/to/ImageNet"
+
+model = torchvision.models.mobilenet_v2(pretrained=True)
+
+nnc.compress_model( model, bitstream_path='./example/bitstream_mobilenet_v2_lsa_qp-38.nnc', qp=-38, lsa=True, model_struct=model, dataset_path=dataset_path)
+nnc.decompress_model('./example/bitstream_mobilenet_v2_lsa_qp-38.nnc', model_path='./example/reconstructed_mobilenet_v2_lsa_qp-38.pt')
+```
 
 ### Fine-tuning (FT)
 
+Currently, fine tuning is only implemented for PyTorch models on ImageNet. Hence, the following results refer to PyTorch.
+
+```python
+import nnc
+import torchvision
+
+dataset_path = "/path/to/ImageNet"
+
+model = torchvision.models.resnet50(pretrained=True)
+
+nnc.compress_model( model, bitstream_path='./example/bitstream_resnet50_ft_qp-38.nnc', qp=-38, fine_tune=True, model_struct=model, dataset_path=dataset_path)
+nnc.decompress_model('./example/bitstream_resnet50_ft_qp-38.nnc', model_path='./example/reconstructed_resnet50_ft_qp-38.pt')
+```
+
+
+```python
+import nnc
+import torchvision
+
+dataset_path = "/path/to/ImageNet"
+
+model = torchvision.models.mobilenet_v2(pretrained=True)
+
+nnc.compress_model( model, bitstream_path='./example/bitstream_mobilenet_v2_ft_qp-38.nnc', qp=-38, fine_tune=True, model_struct=model, dataset_path=dataset_path)
+nnc.decompress_model('./example/bitstream_mobilenet_v2_ft_qp-38.nnc', model_path='./example/reconstructed_mobilenet_v2_ft_qp-38.pt')
+```
+
 ### Inference-optimized quantization (IOQ)
+
+```python
+import nnc
+import torchvision
+
+dataset_path = "/path/to/ImageNet"
+
+model = torchvision.models.mobilenet_v2(pretrained=True)
+
+nnc.compress_model( model, bitstream_path='./example/bitstream_mobilenet_v2_ioq_qp-38.nnc', qp=-38, ioq=True, model_struct=model, dataset_path=dataset_path)
+nnc.decompress_model('./example/bitstream_mobilenet_v2_ioq_qp-38.nnc', model_path='./example/reconstructed_mobilenet_v2_ioq_qp-38.pt')
+```
+
+```python
+import tensorflow
+from tensorflow import keras
+
+dataset_path = "/path/to/ImageNet"
+
+model = keras.applications.ResNet50()
+
+nnc.compress_model( model, bitstream_path='./example/bitstream_resnet50_keras_ioq_qp-38.nnc', qp=-38, ioq=True, dataset_path=dataset_path, model_struct=model, model_name="ResNet50")
+nnc.decompress_model('./example/bitstream_resnet50_keras_ioq_qp-38.nnc', model_path='./example/reconstructed_resnet50_keras_ioq_qp-38.pt')
+```
