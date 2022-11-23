@@ -10,6 +10,8 @@ NNC, or Neural Network Coding, is the first international standard on compressio
 
 The graph below shows model performances over compression ratios for selected state-of-the-art model architectures and working points.
 
+[Compression_Perf_resNet50.pdf](https://github.com/fraunhoferhhi/nncodec/files/10073346/Compression_Perf_resNet50.pdf)
+
 ## Overview
 
 In August 2022 ISO/IEC Moving Picture Experts Group (MPEG) has finalized a novel standard on compression of neural networks for multimedia content description and analysis called Neural Network Coding (NNC). NNC is the first international standard on compression of neural networks and has been released by ISO/IEC as MPEG-7 Part 17 (ISO/IEC 15938-17). The new standard usually achieves compression ratios of about 10% on average with respect to the uncompressed size, without degradation of the model performance. In addition, NNC supports common machine learning frameworks as for example TensorFlow or PyTorch.
