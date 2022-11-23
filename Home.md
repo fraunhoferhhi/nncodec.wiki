@@ -8,7 +8,7 @@ NNCodec is an efficient implementation of NNC (Neural Network Coding / ISO/IEC 1
 
 NNC, or Neural Network Coding, is the first international standard on compression of neural networks.
 
-The graph below shows model performances over compression ratios for selected state-of-the-art model architectures and working points.
+The graph below shows model performances over compression ratios for selected state-of-the-art model architectures and working points (each 'x' marks a working point for another qp value, each curve shows compression results für different tool settings).
 
 <p align="center"><img src="https://github.com/fraunhoferhhi/nncodec/files/10073346/Compression_Perf_resNet50.pdf" width="95%"></p>
 
