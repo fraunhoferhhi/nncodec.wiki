@@ -10,7 +10,7 @@ NNC, or Neural Network Coding, is the first international standard on compressio
 
 The graph below shows model performances over compression ratios for selected state-of-the-art model architectures and working points (each 'x' marks a working point for another qp value, each curve shows compression results for different tool settings).
 
-<p align="center"><img src="https://github.com/fraunhoferhhi/nncodec/files/10092955/Compression_results_ResNet50_MobileNetV2.pdf" width="95%"></p>
+<p align="center"><img src="https://user-images.githubusercontent.com/65648299/204808962-64554c57-8456-4806-bffb-19c7a26b3d0a.png" width="95%"></p>
 
 ## Overview
 
