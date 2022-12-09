@@ -23,7 +23,7 @@ Bitstreams encoded with NNCodecs encoder implementation can be decoded by any NN
 ### Features
 - Standard compliant implementation of the core compression technologies including, e.g., DeepCABAC
 - Easy-to-use user interface
-- Built-in support for common frameworks (e.g. TensorFlow and PyTorch)
+- Built-in support for common frameworks (e.g. TensorFlow:registered: and PyTorch:registered: )
 - Built-in ImageNet-support for data driven compression tools
 - Extensibility of data driven compression tools for arbitrary datasets
 
