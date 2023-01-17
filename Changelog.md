@@ -1,8 +1,8 @@
-#Version 0.1.6
+# Version 0.1.6
 Bugfix for compression of arbitrary numpy dictionaries with 'compress':
 - The encoder crashed during encoding of arbitrary numpy dictionaries with the 'compress' function. This was caused by missing entries for the parameter types in the model_information dictionary.
 
-#Version 0.1.5
+# Version 0.1.5
 Fixed setting a qp per tensor using the encoder parameter qp_per_tensor. The encoder crashed when using this parameter.
 
 # Version 0.1.4
