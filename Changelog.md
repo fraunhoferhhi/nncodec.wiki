@@ -1,3 +1,6 @@
+# Version 0.1.7
+Aligned requirements.txt with requirements_cu11.txt and updated handling of tensorflow state dictionaries such that it compatible with the current version of the "h5py" package.
+
 # Version 0.1.6
 Bugfix for compression of arbitrary numpy dictionaries with 'compress':
 - The encoder crashed during encoding of arbitrary numpy dictionaries with the 'compress' function. This was caused by missing entries for the parameter types in the model_information dictionary.
