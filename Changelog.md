@@ -1,3 +1,8 @@
+# Version 0.1.8
+Integration of minor fixes:
+- The file 'imagenet_validation_files.txt' in framework/applications/datasets has not been copied during the installation process
+- The folder 'tuning' is not required to be present when using ImageNet. The data used for fine tuning is specifed in 'imagenet_validation_files.txt'
+
 # Version 0.1.7
 Aligned requirements.txt with requirements_cu11.txt and updated handling of tensorflow state dictionaries such that it compatible with the current version of the "h5py" package.
 
