@@ -198,7 +198,6 @@ def decompress_model( bitstream_or_path,
                       test_model=False,
                       return_model_information=False,
                       return_decompressed_model=False,
-                      return_model_with_decoded_parameters=False,
                       verbose=True
                     ):
 ```
