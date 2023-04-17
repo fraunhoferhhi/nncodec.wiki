@@ -1,3 +1,10 @@
+# Version 0.2.0
+Bug fixes and improvements:
+- Fixed an issue, which caused a wrong return value when specifying return_decompressed_model in decompress_model
+- compress_model now also accepts arrays of type uint8, uint16, int8, int16 and float16 (but internally converts them into int32 or float32)
+- improved guessing of block_id and parameter_types for TensorFlow and PyTorch
+- NNCodec now accepts to only specify a subset of the tensors for block_id_and_param_type
+
 # Version 0.1.8
 Integration of minor fixes:
 - The file 'imagenet_validation_files.txt' in framework/applications/datasets has not been copied during the installation process
