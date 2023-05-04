@@ -1,3 +1,7 @@
+# Version 0.2.1
+Fix:
+- Removed the import of an unused python-package which caused errors
+
 # Version 0.2.0
 Bug fixes and improvements:
 - Fixed an issue, which caused a wrong return value when specifying return_decompressed_model in decompress_model
