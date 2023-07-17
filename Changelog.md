@@ -1,3 +1,6 @@
+# Version 0.2.2
+- Fixed incorrect decoding of 1-dimensional tensors of size 1
+
 # Version 0.2.1
 Fix:
 - Removed the import of an unused python-package which caused errors
