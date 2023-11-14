@@ -1,3 +1,10 @@
+# Version 0.3.0
+Improvements and bugfixes:
+- Fixed a bug in PyTorch-model loading
+- Improved loading and handling of TensorFlow models
+- Added support for Metal Performance Shaders (MPS)
+- Added requirement file for virtual python environment on mac os
+
 # Version 0.2.2
 - Fixed incorrect decoding of 1-dimensional tensors of size 1
 
