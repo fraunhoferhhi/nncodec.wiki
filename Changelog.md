@@ -1,3 +1,8 @@
+# Version 0.3.1
+Fixes:
+- Fixed issue #2 "Error : expected an indented block after 'except' statement on line 240"
+- Updated version numbers and requirements_cu11.txt
+
 # Version 0.3.0
 Improvements and bugfixes:
 - Fixed a bug in PyTorch-model loading
